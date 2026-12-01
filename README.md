@@ -104,7 +104,6 @@ Scrape `/metrics` on port `8080`:
 ## License
 
 Apache License 2.0
-```
 
 ---
 
