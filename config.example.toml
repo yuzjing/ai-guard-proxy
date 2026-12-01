@@ -1,0 +1,25 @@
+[server]
+listen = ":8080"
+upstream = "http://new-api.new-api.svc.cluster.local:3000"
+response_header_timeout_sec = 180
+
+# 默认兜底策略（针对所有未单独指定的 Key）
+[limiter.default]
+max_concurrent = 30      # 单 Key 同时最多跑 2 个请求
+max_queue = 5           # 最多允许 4 个排队
+queue_timeout_sec = 15  # 排队超时返回标准 OpenAI 429 JSON
+
+# 特殊 Key 定制策略（比如 OpenWebUI 或核心业务 Agent）
+[[limiter.rules]]
+name = "openwebui-shared"
+key_prefix = "sk-webui-"          # 匹配密钥或完整密钥
+max_concurrent = 16               # 整个网页端放行 16 并发
+max_queue = 16
+user_header = "X-OpenWebUI-User-Id" # ★ 可选：同时按穿透进来的员工 ID 限流
+user_max_concurrent = 2           # 单个员工最多占 2 个并发
+
+[[limiter.rules]]
+name = "dify-rag-prod"
+key_prefix = "sk-dify-"
+max_concurrent = 6
+max_queue = 10

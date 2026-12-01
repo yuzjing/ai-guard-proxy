@@ -1,0 +1,21 @@
+# Binaries
+bin/
+*.exe
+*.test
+*.out
+
+# Configs & Local Overrides
+config.toml
+*.local.toml
+.env*
+
+# Runtime Storage & Logs
+storage/
+*.db
+*.sqlite
+*.log
+
+# OS & Editor Files
+.DS_Store
+.vscode/
+.idea/
